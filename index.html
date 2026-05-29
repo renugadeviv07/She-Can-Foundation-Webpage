@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>She Can Foundation</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #7b2ff7, #f107a3);
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Left Section */
+    .left-section {
+      flex: 1;
+      background: linear-gradient(
+        rgba(106, 27, 154, 0.85),
+        rgba(241, 7, 163, 0.85)
+      );
+      color: white;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .left-section h1 {
+      font-size: 42px;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .left-section p {
+      font-size: 16px;
+      line-height: 1.7;
+      opacity: 0.95;
+    }
+
+    /* Right Section */
+    .right-section {
+      flex: 1;
+      background: white;
+      padding: 50px 40px;
+    }
+
+    .right-section h2 {
+      color: #6a1b9a;
+      margin-bottom: 25px;
+      font-size: 30px;
+      text-align: center;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group input,
+    .input-group textarea {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid #eee;
+      border-radius: 12px;
+      font-size: 15px;
+      transition: 0.3s ease;
+      outline: none;
+    }
+
+    .input-group input:focus,
+    .input-group textarea:focus {
+      border-color: #b5179e;
+      box-shadow: 0 0 10px rgba(181, 23, 158, 0.2);
+    }
+
+    .input-group textarea {
+      resize: none;
+      height: 120px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #7b2ff7, #f107a3);
+      color: white;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .success-message {
+      margin-top: 20px;
+      text-align: center;
+      color: #16a34a;
+      font-weight: 600;
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .left-section,
+      .right-section {
+        padding: 35px 25px;
+      }
+
+      .left-section h1 {
+        font-size: 32px;
+      }
+
+      .right-section h2 {
+        font-size: 26px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .left-section h1 {
+        font-size: 26px;
+      }
+
+      .left-section p {
+        font-size: 14px;
+      }
+
+      .right-section {
+        padding: 30px 20px;
+      }
+
+      .submit-btn {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- Left Side -->
+    <div class="left-section">
+      <h1>She Can Foundation</h1>
+      <p>
+        Empowering women through education, opportunity, and support.
+        Reach out to us and become a part of positive change.
+      </p>
+    </div>
+
+    <!-- Right Side -->
+    <div class="right-section">
+      <h2>Contact Us</h2>
+
+      <form id="contactForm">
+
+        <div class="input-group">
+          <input type="text" placeholder="Your Name" required>
+        </div>
+
+        <div class="input-group">
+          <input type="email" placeholder="Your Email" required>
+        </div>
+
+        <div class="input-group">
+          <textarea placeholder="Your Message" required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          Submit
+        </button>
+
+      </form>
+
+      <div class="success-message" id="successMessage">
+        Form Submitted Successfully 🎉
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const form = document.getElementById("contactForm");
+    const successMessage = document.getElementById("successMessage");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      successMessage.style.display = "block";
+      form.reset();
+
+      setTimeout(() => {
+        successMessage.style.display = "none";
+      }, 3000);
+    });
+  </script>
+
+</body>
+</html>
